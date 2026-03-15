@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestige Auto | Book Test Drive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="detail-shell admin-shell">
+    <nav class="detail-topbar">
+      <a class="back-link" href="index.html" data-i18n="backToWebsite">Back to website</a>
+      <div class="brand-block">
+        <img class="brand-logo" src="Prestige auto.png" alt="Prestige Auto logo">
+        <div>
+          <div class="brand">PRESTIGE AUTO</div>
+          <p class="brand-copy" data-i18n="bookDriveBrandCopy">Book a test drive</p>
+        </div>
+      </div>
+      <label class="language-picker">
+        <span data-i18n="languageLabel">Language</span>
+        <select data-language-select>
+          <option value="en">EN</option>
+          <option value="no">NO</option>
+        </select>
+      </label>
+    </nav>
+
+    <section class="detail-hero">
+      <div>
+        <p class="eyebrow" data-i18n="bookDriveEyebrow">Test drive list</p>
+        <h1 data-i18n="bookDriveTitle">Choose a car and go straight to its booking page.</h1>
+        <p class="intro" data-i18n="bookDriveIntro">Only active cars from your website appear here, so customers always see the current vehicles ready for bookings and bids.</p>
+      </div>
+      <a class="button secondary" href="admin.html" data-i18n="adminButton">Admin</a>
+    </section>
+
+    <section class="products">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="activeCarsEyebrow">Active cars</p>
+        <h2 data-i18n="activeCarsTitle">All vehicles currently visible on the website</h2>
+      </div>
+      <div class="product-grid" id="booking-car-grid"></div>
+    </section>
+  </main>
+  <script src="language.js"></script>
+  <script src="book-test-drive.js"></script>
+</body>
+</html>

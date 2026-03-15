@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestige Auto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="site-body">
+  <header class="hero">
+    <nav class="topbar">
+      <div class="brand-block">
+        <img class="brand-logo" src="Prestige auto.png" alt="Prestige Auto logo">
+        <div>
+          <div class="brand" id="site-brand-name">PRESTIGE AUTO</div>
+          <p class="brand-copy" id="site-brand-tagline">Used cars ready to drive</p>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#inventory" data-i18n="inventoryNav">Inventory</a>
+        <a href="#services" data-i18n="servicesNav">Services</a>
+        <a href="#about" data-i18n="aboutNav">About</a>
+        <a href="#contact" data-i18n="contactNav">Contact</a>
+        <a class="cart-link" href="book-test-drive.html" target="_blank" rel="noreferrer" data-i18n="bookDriveNav">Book Test Drive</a>
+        <label class="language-picker">
+          <span data-i18n="languageLabel">Language</span>
+          <select data-language-select>
+            <option value="en">EN</option>
+            <option value="no">NO</option>
+          </select>
+        </label>
+      </div>
+    </nav>
+
+    <section class="hero-content">
+      <div class="hero-copy">
+        <p class="eyebrow" id="hero-eyebrow">Car sales website</p>
+        <h1 id="hero-title">Browse the cars, book a test drive, or send a bid from each vehicle page.</h1>
+        <p class="intro" id="hero-intro">
+          Every car card now links to its own page with full description,
+          specifications, booking slots, and a simple bid form for serious buyers.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#inventory" id="hero-primary-label">Browse Cars</a>
+          <a class="button secondary" href="book-test-drive.html" target="_blank" rel="noreferrer" id="hero-secondary-label">Book Test Drive</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <p class="card-label" id="hero-card-eyebrow">How it works</p>
+        <h2 id="hero-card-title">1. View a car 2. Choose a slot 3. Book a drive</h2>
+        <p id="hero-card-body">Availability is controlled from one file, so you decide exactly which dates and times customers can pick.</p>
+        <div class="price-row">
+          <span id="hero-card-stat-one">Static site</span>
+          <span id="hero-card-stat-two">Easy to edit</span>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="stats">
+      <div>
+        <strong id="stats-one-value">85+</strong>
+        <span id="stats-one-label">Cars available now</span>
+      </div>
+      <div>
+        <strong id="stats-two-value">Direct booking</strong>
+        <span id="stats-two-label">Dedicated details pages for every car</span>
+      </div>
+      <div>
+        <strong id="stats-three-value">Editable</strong>
+        <span id="stats-three-label">Custom test-drive dates, times, and bids</span>
+      </div>
+    </section>
+
+    <section id="services" class="collection">
+      <div class="section-heading">
+        <p class="eyebrow" id="services-eyebrow">What you sell</p>
+        <h2 id="services-title">Cars for daily driving, family life, and buyers who want something premium</h2>
+      </div>
+
+      <div class="category-grid" id="homepage-card-grid"></div>
+    </section>
+
+    <section id="inventory" class="products">
+      <div class="section-heading">
+        <p class="eyebrow" id="inventory-eyebrow">Current inventory</p>
+        <h2 id="inventory-title">Open any car to view details, book a drive, or place a bid</h2>
+      </div>
+      <div class="section-heading compact-heading">
+        <p class="eyebrow" id="premium-eyebrow">Premium</p>
+        <h3 id="premium-title">Premium cars</h3>
+      </div>
+      <div class="product-grid" id="premium-product-grid"></div>
+      <div class="section-heading compact-heading">
+        <p class="eyebrow" id="practical-eyebrow">Praktisk</p>
+        <h3 id="practical-title">Praktiske biler</h3>
+      </div>
+      <div class="product-grid" id="practical-product-grid"></div>
+    </section>
+
+    <section id="booking-section" class="cart-section">
+      <div class="section-heading">
+        <p class="eyebrow" id="booking-eyebrow">Start booking</p>
+        <h2 id="booking-list-title">Open the booking page to see every active car ready for test drives</h2>
+      </div>
+      <div class="about-note">
+        <h3 id="booking-note-heading">Simple next step</h3>
+        <p id="booking-note-body">Use the Book Test Drive link to open a full list of available cars in a new tab, then choose the vehicle you want to test.</p>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="about-panel">
+        <p class="eyebrow" id="about-eyebrow">About Prestige Auto</p>
+        <h2 id="about-title">A cleaner sales flow from car discovery to test-drive booking.</h2>
+        <p id="about-body">
+          Customers can browse inventory on the front page, open a dedicated page for each car,
+          then choose from the time slots you make available.
+        </p>
+      </div>
+      <div class="about-note">
+        <h3 id="about-note-heading">What you control</h3>
+        <p id="about-note-body">Car pages, descriptions, gallery blocks, and all selectable test-drive dates and times.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div>
+        <p class="eyebrow" id="contact-eyebrow">Need help</p>
+        <h2 id="contact-title">Use the dedicated car pages to manage bookings, then replace placeholders with real car photos.</h2>
+      </div>
+      <div class="contact-note">
+        <p id="contact-body">Edit the availability in <strong>availability.js</strong> whenever you want to open or remove booking slots.</p>
+      </div>
+    </section>
+  </main>
+  <script src="language.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

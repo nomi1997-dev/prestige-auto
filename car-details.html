@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestige Auto | Car details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="detail-shell">
+    <nav class="detail-topbar">
+      <a class="back-link" href="index.html" data-i18n="backToInventory">Back to inventory</a>
+      <div class="brand-block detail-brand">
+        <img class="brand-logo" src="Prestige auto.png" alt="Prestige Auto logo">
+        <div>
+          <div class="brand">PRESTIGE AUTO</div>
+          <p class="brand-copy" data-i18n="bookDriveBrandCopy">Test drive booking</p>
+        </div>
+      </div>
+      <label class="language-picker">
+        <span data-i18n="languageLabel">Language</span>
+        <select data-language-select>
+          <option value="en">EN</option>
+          <option value="no">NO</option>
+        </select>
+      </label>
+    </nav>
+
+    <section class="detail-hero">
+      <div>
+        <p class="eyebrow" data-i18n="detailsEyebrow">Vehicle details</p>
+        <h1 id="car-title">Car title</h1>
+        <p class="intro" id="car-summary">Car summary</p>
+        <div class="detail-price-row">
+          <span id="car-price">$0</span>
+          <span id="car-tagline">Available now</span>
+        </div>
+      </div>
+      <a class="button primary" href="#booking" data-i18n="detailsButton">Book test drive</a>
+    </section>
+
+    <section class="gallery-grid">
+      <div class="gallery-shot" id="gallery-main"></div>
+      <div class="gallery-shot" id="gallery-second"></div>
+      <div class="gallery-shot" id="gallery-third"></div>
+    </section>
+
+    <section class="detail-grid">
+      <article class="detail-card specs-card">
+        <p class="eyebrow" data-i18n="specsEyebrow">Key specs</p>
+        <div class="spec-list" id="spec-list"></div>
+      </article>
+
+      <article class="detail-card overview-card">
+        <p class="eyebrow" data-i18n="descriptionEyebrow">Description</p>
+        <p id="car-overview"></p>
+        <ul class="feature-list" id="feature-list"></ul>
+      </article>
+    </section>
+
+    <section id="booking" class="booking-panel">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="bookingSectionEyebrow">Test drive booking</p>
+        <h2 data-i18n="bookingSectionTitle">Choose an available date and time</h2>
+        <p data-i18n="bookingSectionBody">Slots come from the backend, and you can manage them from admin.html.</p>
+      </div>
+
+      <form class="booking-form" id="booking-form">
+        <input type="text" id="customer-name" placeholder="Your name" data-i18n-placeholder="yourName" required>
+        <input type="email" id="customer-email" placeholder="Email address" data-i18n-placeholder="emailAddress" required>
+        <input type="tel" id="customer-phone" placeholder="Phone number" data-i18n-placeholder="phoneNumber" required>
+        <select id="booking-date" required>
+          <option value="" data-i18n="selectDate">Select a date</option>
+        </select>
+        <select id="booking-time" required>
+          <option value="" data-i18n="selectTime">Select a time</option>
+        </select>
+        <textarea id="booking-notes" rows="4" placeholder="Extra notes, finance questions, trade-in info" data-i18n-placeholder="bookingNotes"></textarea>
+        <button class="button primary" type="submit" data-i18n="detailsButton">Book test drive</button>
+      </form>
+
+      <div class="booking-confirmation" id="booking-confirmation" hidden></div>
+    </section>
+
+    <section class="booking-panel">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="bidEyebrow">Make an offer</p>
+        <h2 data-i18n="bidTitle">Send a bid for this car</h2>
+        <p data-i18n="bidBody">If the vehicle is a fit, customers can leave a serious offer and their contact details.</p>
+      </div>
+
+      <form class="booking-form" id="bid-form">
+        <input type="text" id="bid-customer-name" placeholder="Your name" data-i18n-placeholder="yourName" required>
+        <input type="email" id="bid-customer-email" placeholder="Email address" data-i18n-placeholder="emailAddress" required>
+        <input type="tel" id="bid-customer-phone" placeholder="Phone number" data-i18n-placeholder="phoneNumber" required>
+        <input type="number" id="bid-amount" placeholder="Your bid amount" data-i18n-placeholder="bidAmount" min="0" step="100" required>
+        <textarea id="bid-notes" rows="4" placeholder="Anything you want the dealership to know" data-i18n-placeholder="bidNotes"></textarea>
+        <button class="button primary" type="submit" data-i18n="submitBid">Submit bid</button>
+      </form>
+
+      <div class="booking-confirmation" id="bid-confirmation" hidden></div>
+    </section>
+  </main>
+  <script src="language.js"></script>
+  <script src="details.js"></script>
+</body>
+</html>

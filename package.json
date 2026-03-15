@@ -1,0 +1,17 @@
+{
+  "name": "webpg",
+  "version": "1.0.0",
+  "description": "Prestige Auto booking site",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "express": "^5.1.0"
+  }
+}

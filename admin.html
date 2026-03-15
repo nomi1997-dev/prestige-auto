@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestige Auto | Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="detail-shell admin-shell">
+    <nav class="detail-topbar">
+      <a class="back-link" href="index.html">Tilbake til siden</a>
+      <div class="brand-block">
+        <img class="brand-logo" src="Prestige auto.png" alt="Prestige Auto logo">
+        <div>
+          <div class="brand">PRESTIGE AUTO</div>
+          <p class="brand-copy">Adminkontroll</p>
+        </div>
+      </div>
+    </nav>
+
+    <section class="detail-hero">
+      <div>
+        <p class="eyebrow">Admin</p>
+        <h1>Administrer innhold, biler, bud og tider for provekjoring.</h1>
+        <p class="intro">Du kan redigere forsiden, opprette biler, styre layoutkort og kontrollere tilgjengelige tider her.</p>
+      </div>
+      <div class="admin-hero-actions">
+        <button class="button secondary" id="admin-menu-toggle" type="button" hidden>Meny</button>
+        <button class="button secondary" id="logout-button" type="button" hidden>Logg ut</button>
+      </div>
+    </section>
+
+    <div class="admin-nav-overlay" id="admin-nav-overlay" hidden></div>
+    <section class="detail-card admin-nav-card" id="admin-nav" hidden>
+      <p class="eyebrow">Adminmeny</p>
+      <h2>Kontrollpanel</h2>
+      <p class="intro">Velg et område i menyen for å jobbe videre.</p>
+      <button class="button secondary admin-menu-close" id="admin-menu-close" type="button">Lukk</button>
+      <div class="admin-nav-links admin-nav-sidebar">
+        <button class="button secondary is-active" type="button" data-admin-panel-target="admin-panel">Startside</button>
+        <button class="button secondary" type="button" data-admin-panel-target="site-settings-panel">Forsideinnhold</button>
+        <div class="admin-nav-group">
+          <button class="button secondary" type="button" data-admin-panel-target="cars-panel">Biler</button>
+          <button class="button secondary admin-subnav-button" type="button" data-admin-panel-target="cars-panel" data-focus-target="car-id">Legg til bil</button>
+        </div>
+        <button class="button secondary" type="button" data-admin-panel-target="homepage-cards-panel">Layoutkort</button>
+        <button class="button secondary" type="button" data-admin-panel-target="admin-slots-panel">Tidspunkter</button>
+      </div>
+    </section>
+
+    <section class="detail-card admin-login-card" id="login-panel">
+      <p class="eyebrow">Admininnlogging</p>
+      <h2>Logg inn for å administrere nettsiden</h2>
+      <form class="booking-form" id="login-form">
+        <input type="text" id="login-username" placeholder="Brukernavn" required>
+        <input type="password" id="login-password" placeholder="Passord" required>
+        <button class="button primary" type="submit">Logg inn</button>
+      </form>
+      <div class="booking-confirmation" id="login-message" hidden></div>
+    </section>
+
+    <section class="detail-grid admin-grid" id="admin-panel" hidden>
+      <article class="detail-card">
+        <p class="eyebrow">Startside</p>
+        <h2>Adminoversikt</h2>
+        <p class="intro">Her får du rask oversikt over biler, bud, bookinger og ledige tider.</p>
+        <div class="admin-overview-stats">
+          <button class="admin-overview-stat" type="button" data-admin-panel-target="cars-panel" data-scroll-target="car-list">
+            <span>Aktive biler</span>
+            <strong id="overview-active-cars">0</strong>
+          </button>
+          <button class="admin-overview-stat" type="button" data-admin-panel-target="cars-panel" data-scroll-target="car-list">
+            <span>Skjulte biler</span>
+            <strong id="overview-hidden-cars">0</strong>
+          </button>
+          <button class="admin-overview-stat" type="button" data-admin-panel-target="admin-panel" data-scroll-target="bid-list">
+            <span>Ventende bud</span>
+            <strong id="overview-pending-bids">0</strong>
+          </button>
+          <button class="admin-overview-stat" type="button" data-admin-panel-target="admin-panel" data-scroll-target="booking-list">
+            <span>Bookinger</span>
+            <strong id="overview-bookings">0</strong>
+          </button>
+          <button class="admin-overview-stat" type="button" data-admin-panel-target="admin-slots-panel" data-scroll-target="slot-list">
+            <span>Ledige tider</span>
+            <strong id="overview-open-slots">0</strong>
+          </button>
+          <button class="admin-overview-stat" type="button" data-admin-panel-target="homepage-cards-panel" data-scroll-target="homepage-card-list">
+            <span>Forsidekort</span>
+            <strong id="overview-homepage-cards">0</strong>
+          </button>
+        </div>
+        <div class="admin-quick-actions">
+          <button class="button primary" type="button" data-admin-panel-target="site-settings-panel">Rediger forsiden</button>
+          <button class="button secondary" type="button" data-admin-panel-target="cars-panel" data-focus-target="car-id">Legg til bil</button>
+          <button class="button secondary" type="button" data-admin-panel-target="homepage-cards-panel">Nytt layoutkort</button>
+          <button class="button secondary" type="button" data-admin-panel-target="admin-slots-panel">Styr tider</button>
+        </div>
+        <div class="booking-confirmation" id="admin-message" hidden></div>
+      </article>
+
+      <article class="detail-card">
+        <p class="eyebrow">Bestilte provekjoringer</p>
+        <div id="booking-list" class="admin-list"></div>
+      </article>
+
+      <article class="detail-card">
+        <p class="eyebrow">Kundebud</p>
+        <div id="bid-list" class="admin-list"></div>
+      </article>
+    </section>
+
+    <section class="detail-card admin-settings-card" id="site-settings-panel" hidden>
+      <p class="eyebrow">Forsideinnhold</p>
+      <h2>Rediger alt innhold som vises pa hjemmesiden</h2>
+      <p class="intro">Når du endrer engelske tekstfelt, speiles teksten automatisk til de norske feltene. Du kan fortsatt justere norsk manuelt etterpå.</p>
+      <form class="booking-form admin-settings-form" id="site-settings-form">
+        <div class="admin-settings-shortcuts">
+          <a class="button secondary" href="#settings-branding">Merke og hero</a>
+          <a class="button secondary" href="#settings-hero-card">Hvordan det fungerer</a>
+          <a class="button secondary" href="#settings-stats">Statistikk</a>
+          <a class="button secondary" href="#settings-inventory">Bilseksjoner</a>
+          <a class="button secondary" href="#settings-booking">Booking</a>
+          <a class="button secondary" href="#settings-about">Om oss</a>
+          <a class="button secondary" href="#settings-contact">Kontakt</a>
+          <a class="button secondary" href="#settings-layout">Layout</a>
+        </div>
+
+        <section class="admin-settings-group" id="settings-branding">
+          <div class="admin-settings-header">
+            <div>
+              <h3 class="admin-form-heading">Merke og hero</h3>
+              <p>Dette styrer toppen av forsiden, merkenavn og knappene kunden ser forst.</p>
+            </div>
+            <button class="button secondary" type="button" data-clear-settings-group>Tøm seksjon</button>
+          </div>
+          <div class="admin-settings-languages">
+            <div class="admin-settings-column">
+              <h4>Engelsk</h4>
+              <input type="text" id="setting-brand-name" placeholder="Merkenavn" required>
+              <input type="text" id="setting-brand-tagline" placeholder="Merketekst" required>
+              <input type="text" id="setting-hero-eyebrow" placeholder="Hero liten tekst" required>
+              <input type="text" id="setting-hero-title" placeholder="Hero hovedtittel" required>
+              <textarea id="setting-hero-intro" rows="4" placeholder="Hero ingress" required></textarea>
+              <input type="text" id="setting-hero-primary-label" placeholder="Primarknapp tekst" required>
+              <input type="text" id="setting-hero-secondary-label" placeholder="Sekundarknapp tekst" required>
+            </div>
+            <div class="admin-settings-column">
+              <h4>Norsk</h4>
+              <input type="text" id="setting-brand-name-no" placeholder="Merkenavn norsk" required>
+              <input type="text" id="setting-brand-tagline-no" placeholder="Merketekst norsk" required>
+              <input type="text" id="setting-hero-eyebrow-no" placeholder="Hero liten tekst norsk" required>
+              <input type="text" id="setting-hero-title-no" placeholder="Hero hovedtittel norsk" required>
+              <textarea id="setting-hero-intro-no" rows="4" placeholder="Hero ingress norsk" required></textarea>
+              <input type="text" id="setting-hero-primary-label-no" placeholder="Primarknapp tekst norsk" required>
+              <input type="text" id="setting-hero-secondary-label-no" placeholder="Sekundarknapp tekst norsk" required>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-settings-group" id="settings-hero-card">
+          <div class="admin-settings-header">
+            <div>
+              <h3 class="admin-form-heading">Hvordan det fungerer</h3>
+              <p>Denne blokken styrer kortet ved siden av hero-seksjonen pa forsiden.</p>
+            </div>
+            <button class="button secondary" type="button" data-clear-settings-group>Tøm seksjon</button>
+          </div>
+          <div class="admin-settings-languages">
+            <div class="admin-settings-column">
+              <h4>Engelsk</h4>
+              <input type="text" id="setting-hero-card-eyebrow" placeholder="Hvordan det fungerer liten tekst" required>
+              <input type="text" id="setting-hero-card-title" placeholder="Hvordan det fungerer tittel" required>
+              <textarea id="setting-hero-card-body" rows="4" placeholder="Hvordan det fungerer tekst" required></textarea>
+              <input type="text" id="setting-hero-card-stat-one" placeholder="Kort etikett 1" required>
+              <input type="text" id="setting-hero-card-stat-two" placeholder="Kort etikett 2" required>
+            </div>
+            <div class="admin-settings-column">
+              <h4>Norsk</h4>
+              <input type="text" id="setting-hero-card-eyebrow-no" placeholder="Hvordan det fungerer liten tekst norsk" required>
+              <input type="text" id="setting-hero-card-title-no" placeholder="Hvordan det fungerer tittel norsk" required>
+              <textarea id="setting-hero-card-body-no" rows="4" placeholder="Hvordan det fungerer tekst norsk" required></textarea>
+              <input type="text" id="setting-hero-card-stat-one-no" placeholder="Kort etikett 1 norsk" required>
+              <input type="text" id="setting-hero-card-stat-two-no" placeholder="Kort etikett 2 norsk" required>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-settings-group" id="settings-stats">
+          <div class="admin-settings-header">
+            <div>
+              <h3 class="admin-form-heading">Statistikk</h3>
+              <p>Her endrer du tallene og tekstene som ligger under hero-seksjonen, for eksempel 85+ bilder.</p>
+            </div>
+            <button class="button secondary" type="button" data-clear-settings-group>Tøm seksjon</button>
+          </div>
+          <div class="admin-settings-languages">
+            <div class="admin-settings-column">
+              <h4>Engelsk</h4>
+              <input type="text" id="setting-stats-one-value" placeholder="Statistikk 1 verdi" required>
+              <input type="text" id="setting-stats-one-label" placeholder="Statistikk 1 tekst" required>
+              <input type="text" id="setting-stats-two-value" placeholder="Statistikk 2 verdi" required>
+              <input type="text" id="setting-stats-two-label" placeholder="Statistikk 2 tekst" required>
+              <input type="text" id="setting-stats-three-value" placeholder="Statistikk 3 verdi" required>
+              <input type="text" id="setting-stats-three-label" placeholder="Statistikk 3 tekst" required>
+            </div>
+            <div class="admin-settings-column">
+              <h4>Norsk</h4>
+              <input type="text" id="setting-stats-one-value-no" placeholder="Statistikk 1 verdi norsk" required>
+              <input type="text" id="setting-stats-one-label-no" placeholder="Statistikk 1 tekst norsk" required>
+              <input type="text" id="setting-stats-two-value-no" placeholder="Statistikk 2 verdi norsk" required>
+              <input type="text" id="setting-stats-two-label-no" placeholder="Statistikk 2 tekst norsk" required>
+              <input type="text" id="setting-stats-three-value-no" placeholder="Statistikk 3 verdi norsk" required>
+              <input type="text" id="setting-stats-three-label-no" placeholder="Statistikk 3 tekst norsk" required>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-settings-group" id="settings-inventory">
+          <div class="admin-settings-header">
+            <div>
+              <h3 class="admin-form-heading">Bilseksjoner</h3>
+              <p>Overskrifter for tjenester, biloversikt og seksjonene for premium og praktiske biler.</p>
+            </div>
+            <button class="button secondary" type="button" data-clear-settings-group>Tøm seksjon</button>
+          </div>
+          <div class="admin-settings-languages">
+            <div class="admin-settings-column">
+              <h4>Engelsk</h4>
+              <input type="text" id="setting-services-eyebrow" placeholder="Tjenester liten tekst" required>
+              <input type="text" id="setting-services-title" placeholder="Tjenester tittel" required>
+              <input type="text" id="setting-inventory-eyebrow" placeholder="Biloversikt liten tekst" required>
+              <input type="text" id="setting-inventory-title" placeholder="Biloversikt tittel" required>
+              <input type="text" id="setting-premium-eyebrow" placeholder="Premium liten tekst" required>
+              <input type="text" id="setting-premium-title" placeholder="Premium tittel" required>
+              <input type="text" id="setting-practical-eyebrow" placeholder="Praktisk liten tekst" required>
+              <input type="text" id="setting-practical-title" placeholder="Praktisk tittel" required>
+            </div>
+            <div class="admin-settings-column">
+              <h4>Norsk</h4>
+              <input type="text" id="setting-services-eyebrow-no" placeholder="Tjenester liten tekst norsk" required>
+              <input type="text" id="setting-services-title-no" placeholder="Tjenester tittel norsk" required>
+              <input type="text" id="setting-inventory-eyebrow-no" placeholder="Biloversikt liten tekst norsk" required>
+              <input type="text" id="setting-inventory-title-no" placeholder="Biloversikt tittel norsk" required>
+              <input type="text" id="setting-premium-eyebrow-no" placeholder="Premium liten tekst norsk" required>
+              <input type="text" id="setting-premium-title-no" placeholder="Premium tittel norsk" required>
+              <input type="text" id="setting-practical-eyebrow-no" placeholder="Praktisk liten tekst norsk" required>
+              <input type="text" id="setting-practical-title-no" placeholder="Praktisk tittel norsk" required>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-settings-group" id="settings-booking">
+          <div class="admin-settings-header">
+            <div>
+              <h3 class="admin-form-heading">Booking</h3>
+              <p>Tekster for provekjoringsseksjonen og informasjonsboksen ved booking.</p>
+            </div>
+            <button class="button secondary" type="button" data-clear-settings-group>Tøm seksjon</button>
+          </div>
+          <div class="admin-settings-languages">
+            <div class="admin-settings-column">
+              <h4>Engelsk</h4>
+              <input type="text" id="setting-booking-eyebrow" placeholder="Booking liten tekst" required>
+              <input type="text" id="setting-booking-list-title" placeholder="Bookingseksjon tittel" required>
+              <input type="text" id="setting-booking-note-heading" placeholder="Bookingboks overskrift" required>
+              <textarea id="setting-booking-note-body" rows="4" placeholder="Bookingboks tekst" required></textarea>
+            </div>
+            <div class="admin-settings-column">
+              <h4>Norsk</h4>
+              <input type="text" id="setting-booking-eyebrow-no" placeholder="Booking liten tekst norsk" required>
+              <input type="text" id="setting-booking-list-title-no" placeholder="Bookingseksjon tittel norsk" required>
+              <input type="text" id="setting-booking-note-heading-no" placeholder="Bookingboks overskrift norsk" required>
+              <textarea id="setting-booking-note-body-no" rows="4" placeholder="Bookingboks tekst norsk" required></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-settings-group" id="settings-about">
+          <div class="admin-settings-header">
+            <div>
+              <h3 class="admin-form-heading">Om oss</h3>
+              <p>Hovedtekst og sideboks for om oss-seksjonen pa forsiden.</p>
+            </div>
+            <button class="button secondary" type="button" data-clear-settings-group>Tøm seksjon</button>
+          </div>
+          <div class="admin-settings-languages">
+            <div class="admin-settings-column">
+              <h4>Engelsk</h4>
+              <input type="text" id="setting-about-eyebrow" placeholder="Om oss liten tekst" required>
+              <input type="text" id="setting-about-title" placeholder="Om oss tittel" required>
+              <textarea id="setting-about-body" rows="4" placeholder="Om oss tekst" required></textarea>
+              <input type="text" id="setting-about-note-heading" placeholder="Om oss boks overskrift" required>
+              <textarea id="setting-about-note-body" rows="4" placeholder="Om oss boks tekst" required></textarea>
+            </div>
+            <div class="admin-settings-column">
+              <h4>Norsk</h4>
+              <input type="text" id="setting-about-eyebrow-no" placeholder="Om oss liten tekst norsk" required>
+              <input type="text" id="setting-about-title-no" placeholder="Om oss tittel norsk" required>
+              <textarea id="setting-about-body-no" rows="4" placeholder="Om oss tekst norsk" required></textarea>
+              <input type="text" id="setting-about-note-heading-no" placeholder="Om oss boks overskrift norsk" required>
+              <textarea id="setting-about-note-body-no" rows="4" placeholder="Om oss boks tekst norsk" required></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-settings-group" id="settings-contact">
+          <div class="admin-settings-header">
+            <div>
+              <h3 class="admin-form-heading">Kontakt</h3>
+              <p>Overskrift og tekst i kontaktdelen nederst pa forsiden.</p>
+            </div>
+            <button class="button secondary" type="button" data-clear-settings-group>Tøm seksjon</button>
+          </div>
+          <div class="admin-settings-languages">
+            <div class="admin-settings-column">
+              <h4>Engelsk</h4>
+              <input type="text" id="setting-contact-eyebrow" placeholder="Kontakt liten tekst" required>
+              <input type="text" id="setting-contact-title" placeholder="Kontakt tittel" required>
+              <textarea id="setting-contact-body" rows="4" placeholder="Kontakt tekst" required></textarea>
+            </div>
+            <div class="admin-settings-column">
+              <h4>Norsk</h4>
+              <input type="text" id="setting-contact-eyebrow-no" placeholder="Kontakt liten tekst norsk" required>
+              <input type="text" id="setting-contact-title-no" placeholder="Kontakt tittel norsk" required>
+              <textarea id="setting-contact-body-no" rows="4" placeholder="Kontakt tekst norsk" required></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-settings-group" id="settings-layout">
+          <div class="admin-settings-header">
+            <h3 class="admin-form-heading">Layout og synlighet</h3>
+            <p>Velg hvordan forsiden skal se ut og hvilke seksjoner som skal vises.</p>
+          </div>
+          <div class="admin-settings-controls">
+            <label class="admin-field">
+              <span>Uthevingsfarge</span>
+              <input type="color" id="setting-accent-color" value="#d66b2d" required>
+            </label>
+            <label class="admin-field">
+              <span>Hero-layout</span>
+              <select id="setting-hero-layout" required>
+                <option value="split">Delt layout</option>
+                <option value="stacked">Stablet layout</option>
+              </select>
+            </label>
+            <label class="admin-field">
+              <span>Maks bredde pa innhold (px)</span>
+              <input type="number" id="setting-content-max-width" min="900" max="1800" step="10" required>
+            </label>
+            <label class="admin-field">
+              <span>Avstand mellom seksjoner (px)</span>
+              <input type="number" id="setting-section-gap" min="16" max="140" step="2" required>
+            </label>
+            <label class="admin-field">
+              <span>Hjorner pa bokser (px)</span>
+              <input type="number" id="setting-card-radius" min="0" max="60" step="1" required>
+            </label>
+            <label class="admin-field">
+              <span>Innvendig luft i bokser (px)</span>
+              <input type="number" id="setting-card-padding" min="12" max="80" step="1" required>
+            </label>
+            <label class="admin-field">
+              <span>Storrelse pa hovedoverskrift (rem)</span>
+              <input type="number" id="setting-hero-title-size" min="3" max="8" step="0.1" required>
+            </label>
+            <label class="admin-field">
+              <span>Storrelse pa brødtekst (rem)</span>
+              <input type="number" id="setting-body-text-size" min="0.85" max="1.5" step="0.05" required>
+            </label>
+            <label class="admin-field">
+              <span>Bakgrunnsstil</span>
+              <select id="setting-background-style" required>
+                <option value="soft">Myk lys</option>
+                <option value="clean">Ren og enkel</option>
+                <option value="contrast">Mer kontrast</option>
+              </select>
+            </label>
+            <label class="admin-field">
+              <span>Boksestil</span>
+              <select id="setting-surface-style" required>
+                <option value="glass">Glassaktig</option>
+                <option value="solid">Solid</option>
+                <option value="outline">Lett og luftig</option>
+              </select>
+            </label>
+            <label class="admin-field">
+              <span>Knappestil</span>
+              <select id="setting-button-style" required>
+                <option value="rounded">Rund</option>
+                <option value="sharp">Kantet</option>
+                <option value="soft">Myk</option>
+              </select>
+            </label>
+            <label class="admin-checkbox">
+              <input type="checkbox" id="setting-show-services" checked>
+              <span>Vis tjenester-seksjonen</span>
+            </label>
+            <label class="admin-checkbox">
+              <input type="checkbox" id="setting-show-booking" checked>
+              <span>Vis booking-seksjonen</span>
+            </label>
+            <label class="admin-checkbox">
+              <input type="checkbox" id="setting-show-about" checked>
+              <span>Vis om oss-seksjonen</span>
+            </label>
+            <label class="admin-checkbox">
+              <input type="checkbox" id="setting-show-contact" checked>
+              <span>Vis kontakt-seksjonen</span>
+            </label>
+          </div>
+        </section>
+
+        <div class="admin-settings-actions">
+          <button class="button primary" type="submit">Lagre forsideinnhold</button>
+        </div>
+      </form>
+      <div class="booking-confirmation" id="settings-message" hidden></div>
+    </section>
+
+    <section class="detail-grid admin-grid" id="cars-panel" hidden>
+      <article class="detail-card">
+        <p class="eyebrow">Biler</p>
+        <h2>Legg til eller oppdater en bil</h2>
+        <p class="intro">Her kan du legge til, endre, skjule eller slette biler som vises på nettsiden.</p>
+        <form class="booking-form admin-settings-form" id="car-form">
+          <input type="text" id="car-id" placeholder="Bil-ID, for eksempel bmw-330e-2023" required>
+          <input type="text" id="car-name" placeholder="Bilnavn" required>
+          <select id="car-category" required>
+            <option value="premium">Premium</option>
+            <option value="practical">Praktisk</option>
+          </select>
+          <input type="number" id="car-price" placeholder="Pris" min="0" required>
+          <input type="text" id="car-tagline" placeholder="Kort undertittel" required>
+          <input type="text" id="car-meta" placeholder="Topplinje, for eksempel Hybrid | 18,400 miles" required>
+          <input type="text" id="car-accent" placeholder="Fargeklasse, for eksempel bmw" required>
+          <label class="admin-checkbox">
+            <input type="checkbox" id="car-active" checked>
+            <span>Vis denne bilen pa nettsiden</span>
+          </label>
+          <textarea id="car-summary" rows="3" placeholder="Kort oppsummering" required></textarea>
+          <textarea id="car-overview" rows="5" placeholder="Full beskrivelse av bilen" required></textarea>
+          <textarea id="car-specs" rows="5" placeholder="Spesifikasjoner, en per linje: Etikett: Verdi" required></textarea>
+          <textarea id="car-features" rows="5" placeholder="Funksjoner, en per linje" required></textarea>
+          <textarea id="car-gallery" rows="3" placeholder="Galleri-klasser, en per linje" required></textarea>
+          <div class="admin-form-actions">
+            <button class="button primary" type="submit" id="car-submit-button">Lagre bil</button>
+            <button class="button secondary" type="button" id="car-reset-button">Ny bil</button>
+          </div>
+        </form>
+        <div class="booking-confirmation" id="car-message" hidden></div>
+      </article>
+
+      <article class="detail-card">
+        <p class="eyebrow">Biloversikt</p>
+        <h2>Aktive og skjulte biler</h2>
+        <div id="car-list" class="admin-list"></div>
+      </article>
+    </section>
+
+    <section class="detail-grid admin-grid" id="homepage-cards-panel" hidden>
+      <article class="detail-card">
+        <p class="eyebrow">Layoutkort</p>
+        <h2>Legg til eller rediger kort pa forsiden</h2>
+        <p class="intro">Opprett nye kort her, eller velg et eksisterende kort fra listen for a redigere, skjule eller slette det.</p>
+        <form class="booking-form admin-settings-form" id="homepage-card-form">
+          <input type="text" id="homepage-card-id" placeholder="Kort-ID" required>
+          <select id="homepage-card-theme" required>
+            <option value="performance">Morkt kort</option>
+            <option value="utility">Lyst kort</option>
+          </select>
+          <input type="text" id="homepage-card-link-href" placeholder="Lenkemal, for eksempel #inventory" required>
+          <label class="admin-checkbox">
+            <input type="checkbox" id="homepage-card-active" checked>
+            <span>Vis dette kortet pa nettsiden</span>
+          </label>
+          <div class="admin-settings-column">
+            <h4>Engelsk</h4>
+            <input type="text" id="homepage-card-eyebrow" placeholder="Liten tekst" required>
+            <input type="text" id="homepage-card-title" placeholder="Korttittel" required>
+            <input type="text" id="homepage-card-link-label" placeholder="Lenketekst" required>
+            <textarea id="homepage-card-body" rows="4" placeholder="Korttekst" required></textarea>
+            <textarea id="homepage-card-items" rows="5" placeholder="Punktliste, en per linje" required></textarea>
+          </div>
+          <div class="admin-settings-column">
+            <h4>Norsk</h4>
+            <input type="text" id="homepage-card-eyebrow-no" placeholder="Liten tekst norsk" required>
+            <input type="text" id="homepage-card-title-no" placeholder="Korttittel norsk" required>
+            <input type="text" id="homepage-card-link-label-no" placeholder="Lenketekst norsk" required>
+            <textarea id="homepage-card-body-no" rows="4" placeholder="Korttekst norsk" required></textarea>
+            <textarea id="homepage-card-items-no" rows="5" placeholder="Punktliste norsk, en per linje" required></textarea>
+          </div>
+          <div class="admin-form-actions">
+            <button class="button primary" type="submit" id="homepage-card-submit-button">Lagre kort</button>
+            <button class="button secondary" type="button" id="homepage-card-reset-button">Nytt kort</button>
+          </div>
+        </form>
+        <div class="booking-confirmation" id="homepage-card-message" hidden></div>
+      </article>
+
+      <article class="detail-card">
+        <div class="admin-card-header">
+          <div>
+            <p class="eyebrow">Eksisterende kort</p>
+            <h2>Kort som vises pa forsiden</h2>
+          </div>
+          <button class="button primary" type="button" id="homepage-card-new-button">Nytt layoutkort</button>
+        </div>
+        <div id="homepage-card-list" class="admin-list"></div>
+      </article>
+    </section>
+
+    <section class="booking-panel" id="admin-slots-panel" hidden>
+      <div class="section-heading">
+        <p class="eyebrow">Tilgjengelige tider</p>
+        <h2>Legg til eller slett tider for provekjoring</h2>
+      </div>
+      <form class="booking-form" id="slot-form">
+        <select id="slot-car">
+          <option value="">Alle biler</option>
+        </select>
+        <input type="date" id="slot-date" required>
+        <input type="time" id="slot-time" required>
+        <button class="button primary" type="submit">Legg til tid</button>
+      </form>
+      <div class="admin-slot-toolbar">
+        <label class="admin-checkbox">
+          <span>Filtrer tider</span>
+          <select id="slot-filter">
+            <option value="">Alle biler</option>
+          </select>
+        </label>
+      </div>
+      <div id="slot-list" class="admin-list"></div>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
